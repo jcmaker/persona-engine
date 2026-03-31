@@ -233,7 +233,7 @@ export default function BriefInput({ onGenerate, loading }) {
     const parts = [`서비스: ${description.trim()}`]
     if (ages.size > 0) parts.push(`나이대: ${[...ages].join(', ')}`)
     if (jobs.length > 0) parts.push(`직업: ${jobs.join(', ')}`)
-    if (regions.size > 0) parts.push(`지역: ${[...regions].join(', ')}`)
+    if (regions.size > 0) parts.push(`거주 국가: ${[...regions].join(', ')}`)
     if (extra.trim()) parts.push(`추가조건: ${extra.trim()}`)
 
     onGenerate(parts.join('\n'), count)
@@ -270,7 +270,7 @@ export default function BriefInput({ onGenerate, loading }) {
           />
         </div>
         <div>
-          <label style={labelStyle}>지역</label>
+          <label style={labelStyle}>거주 국가</label>
           <PillSelect
             options={REGION_OPTIONS}
             selected={regions}

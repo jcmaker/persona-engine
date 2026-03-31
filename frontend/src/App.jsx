@@ -104,6 +104,18 @@ export default function App() {
 
       <JourneyMap personas={visiblePersonas} selectedPersona={selectedPersona} />
 
+      {/* dim overlay behind PersonaCard */}
+      {selectedPersona && (
+        <div
+          onClick={() => setSelectedPersona(null)}
+          style={{
+            position: 'fixed', inset: 0, zIndex: 199,
+            background: 'rgba(0,0,0,0.35)',
+            transition: 'opacity 0.3s',
+          }}
+        />
+      )}
+
       <PersonaCard
         persona={selectedPersona}
         onClose={() => setSelectedPersona(null)}
